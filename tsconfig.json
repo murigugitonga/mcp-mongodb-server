@@ -1,0 +1,23 @@
+{
+    "compilerOptions":{
+        "target": "es2022",
+        "module": "nodenext",
+        "moduleResolution":"nodenext",
+
+        "rootDir": "./src",
+        "outDir": "./dist",
+
+        "strict": true,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+
+        "declaration": true,
+        "sourceMap": true,
+
+        "types": ["node"]
+    },
+
+    "include": ["src/**/*.ts"],
+    "exclude": ["node_modules","dist", "tests","scripts"]
+}
