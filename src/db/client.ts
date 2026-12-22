@@ -1,5 +1,5 @@
 import "dotenv/config"
-import { MongoClient.type Db } from "mongodb";
+import { MongoClient, type Db } from "mongodb";
 import z from "zod";
 
 /*
@@ -54,5 +54,23 @@ export async function getDatabase(): Promise<Db> {
     const client = await getMongoClient();
 
     return client.db(MONGODB_DATABASE);
+}
+
+/**
+ * Gracefully Close the MongoDB Connection
+ */
+
+export async function closeMongoConnection(): Promise<void>{
+    if (!clientPromise) return;
+
+    const pendingConnection = clientPromise;
+    clientPromise = undefined;
+
+    try {
+        const client = await pendingConnection;
+        await client.close();
+    } catch  {
+        // A Failed Connection Has No Active Session to Close.
+    }
 }
 
