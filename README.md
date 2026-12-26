@@ -1,6 +1,6 @@
 # MongoDB MCP Server
 
-A secure Typescript-based Model Context Protocol server for controlled MongoDB Access by AI Agents
+A secure Typescript-based Model Context Protocol server for controlled MongoDB Access by AI Agents.
 
 ---
 

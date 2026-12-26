@@ -5,34 +5,33 @@ import z from "zod";
 /*
 * Validate Database Configuration
 */
-
 const envSchema = z.object({
     MONGODB_URI:z.string().min(1),
-    MONGODB_DATABASE: z.string().min(1)
+    MONGODB_DATABASE: z.string().min(1),
 });
 
 const env = envSchema.parse(process.env);
 
 const {MONGODB_URI, MONGODB_DATABASE} = env;
 
-/**
+/*
  * MongoDB Connection Configuration
  */
-
 const clientOptions = {
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 5000,
     appName: "mcp-mongodb-server",
 }
 
-/**
+/*
  * Shared MongoDB Client and Connection Promise
  */
 
 let clientPromise: Promise<MongoClient> | undefined;
 
-/**
+/*
  * Establish or Reuse MongoDB Connection
+ * @returns clientPromise
  */
 
 export async function getMongoClient(): Promise<MongoClient> {
@@ -47,8 +46,9 @@ export async function getMongoClient(): Promise<MongoClient> {
     }
     return clientPromise;
 }
-/**
+/*
  * Return the configured database instance
+ * @returns db
  */
 export async function getDatabase(): Promise<Db> {
     const client = await getMongoClient();
